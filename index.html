@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f1">
+<title>The Paradox of Human Intelligence in the Age of AI</title>
+<meta name="description" content="An interactive essay about what happens when we ask machines to make the decisions we are meant to oversee.">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" as="image" href="assets/head.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff" crossorigin href="assets/DMSans_400Regular.woff">
+<link rel="stylesheet" href="style.css">
+<script src="story.js" defer></script>
+</head>
+<body>
+<header class="masthead" id="mast">
+  <a class="wordmark" href="#cover" aria-label="Mind &amp; Machine, return to cover">
+    <img src="assets/mark.svg" alt="" width="39" height="39">
+    <span>Mind &amp; Machine</span>
+  </a>
+  <div class="toolbar">
+    <button class="sound" id="sound" type="button" aria-label="Ambient sound" aria-pressed="false">
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="sound-label">Sound off</span>
+    </button>
+    <span class="divider"></span>
+    <button class="chapter-toggle" id="show-chapters" aria-haspopup="dialog" aria-controls="chapters">
+      <span>Chapters</span><span class="hamburger" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<audio id="score" loop preload="none" src="assets/ambience.mp3"></audio>
+<div id="notice" role="status"></div>
+<main>
+  <section id="cover" class="scene cover" aria-labelledby="title" data-label="Introduction">
+    <div class="cover-copy">
+      <div class="kicker">An interactive essay</div>
+      <h1 id="title" tabindex="-1"><span>The Paradox of</span> <span>Human Intelligence</span> <span>in the Age of <em>AI</em></span></h1>
+      <p class="intro">What happens when we outsource the very thinking we need to stay in control?</p>
+      <div class="start">
+        <a href="#handoff" class="pill"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M2.7 2a1.1 1.1 0 0 1 1.64-.96l10 6a1.13 1.13 0 0 1 0 1.92l-10 6A1.1 1.1 0 0 1 2.7 14Z"/></svg>Begin the story</a>
+        <span class="read-time">4 min read</span>
+      </div>
+    </div>
+    <div class="portrait print" id="portrait">
+      <img width="1254" height="1254" src="assets/head.webp" fetchpriority="high" id="face" alt="A classical marble head dissolves into black and vermilion pixels.">
+      <canvas id="dust" aria-hidden="true"></canvas>
+    </div>
+  </section>
+  <section id="handoff" class="scene handoff" aria-labelledby="handoff-title" data-label="The handoff">
+    <div class="handoff-intro enter">
+      <div class="kicker">The handoff</div>
+      <h2 id="handoff-title" tabindex="-1">We were promised time to think.</h2>
+      <p>Imagine you run a scholarship website. AI can test it in minutes, leaving you time to decide what a fair application process looks like.</p>
+    </div>
+    <div class="hands print" aria-hidden="true">
+      <img loading="lazy" src="assets/hands.webp" alt="" width="2060" height="763" class="human-hand">
+      <img loading="lazy" src="assets/hands.webp" alt="" width="2060" height="763" class="robot-hand">
+      <span class="transfer"></span>
+    </div>
+    <div class="delegation enter">
+      <div class="delegation-buttons" role="group" aria-label="Choose how much to delegate">
+        <button type="button" aria-pressed="true" data-step="0">Do the work</button>
+        <button type="button" aria-pressed="false" data-step="1">Advise me</button>
+        <button type="button" aria-pressed="false" data-step="2">Decide for me</button>
+      </div>
+      <div class="delegation-quote" aria-live="polite" aria-atomic="true">
+        <p class="prompt">“Run the tests I wrote.”</p>
+        <p class="explain">You choose what counts as a failure. The machine checks for it.</p>
+      </div>
+    </div>
+  </section>
+  <section id="oversight" class="scene oversight" aria-labelledby="oversight-title" data-label="The oversight gap">
+    <div class="monolith print">
+      <div class="cube">
+        <img src="assets/cube.webp" loading="lazy" width="1122" height="1402" alt="A lone manager stands beneath a vast floating cube.">
+        <div class="levitate" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="oversight-copy enter">
+      <div class="kicker">The oversight gap</div>
+      <h2 id="oversight-title" tabindex="-1">You still have <br>the final say.</h2>
+      <p>Your best engineer built the portal. You can spot a broken page, but if an application vanishes quietly, you need the engineer to find out why.</p>
+      <p>Now put AI in the engineer’s seat. It writes the code, designs the tests and explains why everything works. Nobody on your team can follow all of it.</p>
+      <p class="turn">If the AI missed something, how would you know?</p>
+      <a href="#decision" class="pill">Take the manager’s seat</a>
+    </div>
+  </section>
+  <section id="decision" class="scene decision" aria-labelledby="decision-title" data-label="Your decision">
+    <div class="case enter">
+      <div class="kicker">Your decision <span class="aside-label">Fictional scenario</span></div>
+      <div class="case-inner">
+        <div class="case-text">
+          <h2 id="decision-title" tabindex="-1">Would you open <br>the portal?</h2>
+          <div id="decision-copy" aria-live="polite" aria-atomic="true">
+            <p>Five minutes to launch. You promised a receipt to every student who presses Submit.</p>
+            <p>The AI ran a rehearsal. It says you’re ready.</p>
+          </div>
+          <div id="decision-actions" class="actions">
+            <button class="pill" data-choice="approve">Approve launch</button>
+            <button class="pill outline" data-choice="inspect">Inspect the test</button>
+          </div>
+          <button type="button" id="reset-case" class="text-btn" hidden>Try the other choice</button>
+        </div>
+        <div class="report" id="report">
+          <div class="report-top">
+            <span class="report-label">AI test report</span>
+            <svg width="29" height="25" viewBox="0 0 29 25" aria-hidden="true" fill="currentColor"><path d="M0 1h2v23H0zm4 0h4v23H4zm6 0h1v23h-1zm4 0h3v23h-3zm5 0h2v23h-2zm4 0h1v23h-1zm3 0h3v23h-3z"/></svg>
+          </div>
+          <div class="figure" id="test-figure">100<span>%</span></div>
+          <div class="metric" id="metric">of saved applications received a receipt</div>
+          <div id="mosaic" class="mosaic" aria-hidden="true"></div>
+          <dl id="evidence">
+            <div id="attempts" hidden><dt>Unique attempts in the entry log</dt><dd>1,040</dd></div>
+            <div><dt>Applications saved</dt><dd>1,000</dd></div>
+            <div><dt>Receipts issued</dt><dd>1,000</dd></div>
+            <div id="missing" hidden><dt>Missing applications</dt><dd>40</dd></div>
+          </dl>
+          <p class="conclusion" id="verdict">“All checks passed. Ready to launch.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="paradox" class="scene paradox" aria-labelledby="paradox-title" data-label="The paradox">
+    <div class="vortex" aria-hidden="true"><canvas id="orbit"></canvas></div>
+    <div class="paradox-copy enter">
+      <div class="kicker">The paradox</div>
+      <h2 id="paradox-title" tabindex="-1">The more we let AI think for us, the less practice we may get at <em>knowing when it’s wrong.</em></h2>
+      <p id="reflection">The AI counted receipts for saved applications. Who would think to check for students whose applications never reached the database?</p>
+      <p>Imagine schools, companies and governments training people to approve answers they rarely have to work out. As the machines grow more capable, who will be ready to challenge them?</p>
+    </div>
+  </section>
+  <section id="agency" class="scene agency" aria-labelledby="agency-title" data-label="Keeping control">
+    <div class="finale enter">
+      <div class="kicker">Keeping control</div>
+      <h2 id="agency-title" tabindex="-1">How do we keep the judgment we need to oversee an intelligence that may <em>surpass our own?</em></h2>
+      <div class="closing">
+        <div class="last-word">
+          <p>Think of the next decision you’ll ask AI to make. Which part will you still know how to do without it?</p>
+          <div class="end-links">
+            <button id="replay" class="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 10A8.6 8.6 0 1 1 5 17M3.5 4v6h6"/></svg>Replay story</button>
+            <button class="text-btn essay-btn" aria-haspopup="dialog">Read original essay</button>
+          </div>
+        </div>
+        <div class="practices">
+          <details open><summary>Make your own prediction</summary><p>Before asking AI, write down what you expect and what would change your mind. For the portal, start with the promise you made to each student.</p></details>
+          <details><summary>Keep an independent check</summary><p>Count attempts at the entrance and receipts at the exit. Ask someone who didn’t build the system to investigate any gap. Practise this on small decisions too.</p></details>
+          <details><summary>Preserve the power to intervene</summary><p>Give a named person the authority and the means to stop a rollout. Keep the old process available and rehearse bringing it back before it’s needed.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot" id="foot">
+  <a href="#handoff" class="scroll-cue" id="next">
+    <svg class="mouse" width="17" height="25" viewBox="0 0 18 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="16" height="24" rx="8"/><path class="wheel" stroke-linecap="round" d="M9 6v4"/></svg>
+    <span>Scroll to explore</span>
+  </a>
+  <nav class="progress" aria-label="Story progress">
+    <span class="counter" aria-hidden="true"><b>01</b><i>/</i>06</span>
+    <div class="segments"></div>
+  </nav>
+</footer>
+<dialog id="chapters" aria-labelledby="chapters-title">
+  <div class="dialog-head">
+    <h2 id="chapters-title" class="kicker">Chapters</h2>
+    <button class="close" aria-label="Close chapters" autofocus></button>
+  </div>
+  <nav class="contents" aria-label="All chapters"></nav>
+  <div class="settings">
+    <button class="text-btn essay-btn" aria-haspopup="dialog">Read original essay</button>
+    <button class="motion" id="motion" aria-label="Animations" aria-pressed="true"><span>Motion on</span><i></i></button>
+  </div>
+</dialog>
+<dialog id="essay" aria-labelledby="essay-title">
+  <div class="dialog-head">
+    <span class="kicker">Original essay</span>
+    <button class="close" aria-label="Close essay" autofocus></button>
+  </div>
+  <article>
+    <h2 id="essay-title">The Paradox of Human Intelligence in the Age of AI</h2>
+    <p>The promise of artificial intelligence was to free humans from the burden of execution, allowing us to spend more time thinking, questioning, creating and making meaningful decisions. Humans would determine what needed to be done and why, while machines would help accomplish it.</p>
+    <p>But what happens when humans begin outsourcing not just execution, but thinking itself?</p>
+    <p>Imagine a person who consults AI for every meaningful decision. Instead of examining a situation, questioning assumptions and comparing alternatives, they simply ask AI what the best choice is and proceed with its recommendation. The human remains the final decision-maker on paper, but the judgment behind the decision increasingly belongs to the machine.</p>
+    <p>Now imagine this behavior becoming widespread across society. Individuals, organizations and institutions increasingly depend on AI not merely to execute their decisions, but to formulate them. The productive struggle through which humans develop understanding, expertise and independent judgment may gradually disappear. Meanwhile, AI systems bring their own limitations, biases and uncertainties into the decisions they influence.</p>
+    <p>The problem becomes even more consequential as AI grows more capable.</p>
+    <p>Consider a non-technical manager working with a highly skilled software engineer. The manager can define the expected outcome and recognize certain failures, but may lack the technical knowledge to identify the underlying mistake. If the engineer cannot correct the problem, the manager's authority alone is insufficient to resolve it.</p>
+    <p>Now replace the engineer with an artificial intelligence whose capabilities far exceed those of its human supervisor. When the AI produces a convincing but incorrect result, reasons from a flawed assumption or cannot complete a critical task, how will the human recognize the failure? Even if they recognize it, how will they diagnose and correct something they do not understand?</p>
+    <p>As AI becomes increasingly integrated into complex work and decision-making, this creates a potential paradox: <strong>the more capable our systems become, the less capable humans may be of independently evaluating and controlling them.</strong></p>
+    <p>Humanity could gain unprecedented technological intelligence while losing the practical ability to question, verify and direct that intelligence. We might remain nominally in control without possessing the intellectual capacity necessary to exercise that control meaningfully.</p>
+    <p>The fundamental challenge, therefore, is not simply to make artificial intelligence more powerful. It is to determine how humanity can coexist with increasingly superior intelligence without surrendering its own cognitive independence, judgment and agency.</p>
+    <h3>Central problem statement</h3>
+    <p><strong>How can humanity retain meaningful understanding, independent judgment and effective control over artificial intelligence as its capabilities increasingly surpass our own, while ensuring that dependence on AI does not erode the very human intelligence needed to oversee it?</strong></p>
+    <p>This is not merely a problem of building better applications. It is a foundational question about the future relationship between human and artificial intelligence.</p>
+    <button type="button" class="pill return">Return to story</button>
+  </article>
+</dialog>
+</body>
+</html>
